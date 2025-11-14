@@ -1,6 +1,6 @@
 use bevy::prelude::*;
 
-use crate::collision::CollisionPlugin;
+use crate::collision::{Collided, Collider, CollisionPlugin};
 use crate::damagable::DamagablePlugin;
 
 mod collision;

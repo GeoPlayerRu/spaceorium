@@ -9,12 +9,12 @@ impl Plugin for CollisionPlugin {
 }
 
 #[derive(Component)]
-pub struct Collider(f32);
+pub struct Collider(pub f32);
 
 #[derive(EntityEvent)]
 pub struct Collided {
-    entity: Entity,
-    with: Entity,
+    pub entity: Entity,
+    pub with: Entity,
 }
 
 fn calculate_collisions(mut commands: Commands, query: Query<(Entity, &Transform, &Collider)>) {
