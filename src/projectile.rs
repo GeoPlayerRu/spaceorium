@@ -66,7 +66,7 @@ pub fn spawn_projectile(
             Sprite::from(sprite.0.clone()),
             Collider::new(8.),
             transform,
-            Velocity::moving(128.0, 0.0),
+            Velocity::moving(1024.0, 0.0),
         ))
         .observe(observe_collision);
 }

@@ -58,8 +58,9 @@ pub(super) fn player_movement_system(
         movement_factor -= 1.0;
     }
 
-    movable.linear_speed += (movement_factor * player.acceleration * time.delta_secs())
-        .clamp(-movable.max_linear_speed, movable.max_linear_speed);
+    movable.linear_speed = (movable.linear_speed
+        + movement_factor * player.acceleration * time.delta_secs())
+    .clamp(-movable.max_linear_speed, movable.max_linear_speed);
     movable.rotation_speed = rotation_factor * movable.max_rotation_speed;
 }
 

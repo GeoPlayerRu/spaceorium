@@ -55,7 +55,7 @@ impl Default for Velocity {
         Self {
             linear_speed: 0.,
             rotation_speed: 0.,
-            max_linear_speed: 64.,
+            max_linear_speed: 512.,
             max_rotation_speed: f32::to_radians(360.),
         }
     }
