@@ -1,8 +1,8 @@
 use bevy::prelude::*;
 
-pub struct DamagablePlugin;
+pub struct MovablePlugin;
 
-impl Plugin for DamagablePlugin {
+impl Plugin for MovablePlugin {
     fn build(&self, app: &mut App) {
         app.insert_resource(Time::<Fixed>::from_hz(60.0))
             .add_systems(FixedUpdate, movement_system);
