@@ -1,4 +1,4 @@
-use crate::{collision::Collider, damagable::Damagable, movable::Movable};
+use crate::{collision::Collider, damagable::Damagable, movable::Movable, ships::Factions};
 use bevy::prelude::*;
 
 #[derive(Component)]
@@ -14,6 +14,7 @@ pub fn spawn_player(commands: &mut Commands, sprite: Handle<Image>, at: Vec2) {
         Sprite::from(sprite),
         Transform::from_xyz(at.x, at.y, 0.),
         Damagable::new(10),
+        Factions::PlayerFaction,
     ));
 }
 
