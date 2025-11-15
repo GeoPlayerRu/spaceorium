@@ -1,5 +1,13 @@
 use bevy::prelude::*;
 
+pub struct DamagablePlugin;
+
+impl Plugin for DamagablePlugin {
+    fn build(&self, app: &mut App) {
+        app.add_systems(FixedPostUpdate, broken_ships_cleanup);
+    }
+}
+
 #[derive(Component)]
 pub struct Damagable {
     hp: u32,
@@ -12,6 +20,18 @@ impl Damagable {
     }
 
     pub fn damage(&mut self, amount: u32) {
-        self.hp = u32::clamp(self.hp - amount, 0, self.max_hp)
+        if amount > self.hp {
+            self.hp = 0;
+            return;
+        }
+        self.hp -= amount;
+    }
+}
+
+pub fn broken_ships_cleanup(mut commands: Commands, query: Query<(Entity, &Damagable)>) {
+    for (entity, damagable) in query {
+        if damagable.hp == 0 {
+            commands.get_entity(entity).unwrap().despawn();
+        }
     }
 }

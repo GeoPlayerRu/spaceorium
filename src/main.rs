@@ -1,6 +1,7 @@
 use bevy::prelude::*;
 
 use crate::collision::CollisionPlugin;
+use crate::damagable::DamagablePlugin;
 use crate::movable::MovablePlugin;
 use crate::ships::ShipsPlugin;
 
@@ -16,5 +17,6 @@ fn main() {
         .add_plugins(MovablePlugin)
         .add_plugins(CollisionPlugin)
         .add_plugins(ShipsPlugin)
+        .add_plugins(DamagablePlugin)
         .run();
 }
