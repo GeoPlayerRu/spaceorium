@@ -11,6 +11,12 @@ impl Plugin for CollisionPlugin {
 #[derive(Component)]
 pub struct Collider(pub f32);
 
+impl Collider {
+    pub fn new(radius: f32) -> Collider {
+        Collider(radius)
+    }
+}
+
 #[derive(EntityEvent)]
 pub struct Collided {
     pub entity: Entity,
