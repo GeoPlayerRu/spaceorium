@@ -4,17 +4,44 @@ use crate::{
     collision::{Collided, Collider},
     damagable::Damagable,
     ships::Factions,
+    velocity::Velocity,
 };
 
 #[derive(Component)]
 pub struct Projectile {
     damage: u32,
     faction: Factions,
+    despawn_countdown: Timer,
 }
+
+pub struct ProjectilePlugin;
 
 impl Projectile {
     pub fn new(damage: u32, faction: Factions) -> Projectile {
-        Projectile { damage, faction }
+        Projectile {
+            damage,
+            faction,
+            despawn_countdown: Timer::from_seconds(20., TimerMode::Once),
+        }
+    }
+}
+
+impl Plugin for ProjectilePlugin {
+    fn build(&self, app: &mut App) {
+        app.add_systems(FixedPreUpdate, projectile_despawn_countdown);
+    }
+}
+
+pub fn projectile_despawn_countdown(
+    mut commands: Commands,
+    time: Res<Time>,
+    query: Query<(Entity, &mut Projectile)>,
+) {
+    for (entity, mut projectile) in query {
+        projectile.despawn_countdown.tick(time.delta());
+        if projectile.despawn_countdown.is_finished() {
+            commands.get_entity(entity).unwrap().despawn();
+        }
     }
 }
 
@@ -30,9 +57,11 @@ pub fn spawn_projectile(
             Sprite::from(sprite),
             Collider::new(8.),
             Transform::from_xyz(0., 0., 0.),
+            Velocity::moving(128.0, 0.0),
         ))
         .observe(observe_collision);
 }
+
 pub fn observe_collision(
     collision: On<Collided>,
     mut commands: Commands,

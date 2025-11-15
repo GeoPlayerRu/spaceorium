@@ -1,4 +1,5 @@
 use bevy::prelude::*;
+use std::default::Default;
 
 pub struct DamagablePlugin;
 
@@ -12,6 +13,12 @@ impl Plugin for DamagablePlugin {
 pub struct Damagable {
     hp: u32,
     max_hp: u32,
+}
+
+impl Default for Damagable {
+    fn default() -> Self {
+        Self { max_hp: 15, hp: 15 }
+    }
 }
 
 impl Damagable {
