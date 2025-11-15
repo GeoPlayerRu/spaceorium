@@ -1,9 +1,19 @@
-use crate::movable::Movable;
+use crate::{collision::Collider, movable::Movable};
 use bevy::prelude::*;
 
 #[derive(Component)]
 pub struct Player {
     pub(super) acceleration: f32,
+}
+
+pub fn spawn_player(commands: &mut Commands, sprite: Handle<Image>, at: Vec2) {
+    commands.spawn((
+        Player { acceleration: 100. },
+        Collider::new(8.),
+        Movable::new(500., f32::to_radians(360.)),
+        Sprite::from(sprite),
+        Transform::from_xyz(at.x, at.y, 0.),
+    ));
 }
 
 pub(super) fn player_movement_system(
