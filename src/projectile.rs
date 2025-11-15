@@ -14,6 +14,9 @@ pub struct Projectile {
     despawn_countdown: Timer,
 }
 
+#[derive(Resource)]
+pub struct ProjectileSprite(Handle<Image>);
+
 pub struct ProjectilePlugin;
 
 impl Projectile {
@@ -28,8 +31,13 @@ impl Projectile {
 
 impl Plugin for ProjectilePlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(FixedPreUpdate, projectile_despawn_countdown);
+        app.add_systems(Startup, projectile_startup)
+            .add_systems(FixedPreUpdate, projectile_despawn_countdown);
     }
+}
+
+pub fn projectile_startup(mut commands: Commands, asset_server: Res<AssetServer>) {
+    commands.insert_resource(ProjectileSprite(asset_server.load("projectile.png")));
 }
 
 pub fn projectile_despawn_countdown(
@@ -47,16 +55,17 @@ pub fn projectile_despawn_countdown(
 
 pub fn spawn_projectile(
     commands: &mut Commands,
-    sprite: Handle<Image>,
+    sprite: Res<ProjectileSprite>,
+    transform: Transform,
     damage: u32,
     faction: Factions,
 ) {
     commands
         .spawn((
             Projectile::new(damage, faction),
-            Sprite::from(sprite),
+            Sprite::from(sprite.0.clone()),
             Collider::new(8.),
-            Transform::from_xyz(0., 0., 0.),
+            transform,
             Velocity::moving(128.0, 0.0),
         ))
         .observe(observe_collision);
