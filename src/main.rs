@@ -5,7 +5,9 @@ use crate::movable::MovablePlugin;
 use crate::ships::ShipsPlugin;
 
 mod collision;
+mod damagable;
 mod movable;
+mod projectile;
 mod ships;
 
 fn main() {

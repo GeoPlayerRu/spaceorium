@@ -1,4 +1,4 @@
-use crate::{collision::Collider, movable::Movable};
+use crate::{collision::Collider, damagable::Damagable, movable::Movable};
 use bevy::prelude::*;
 
 #[derive(Component)]
@@ -13,6 +13,7 @@ pub fn spawn_player(commands: &mut Commands, sprite: Handle<Image>, at: Vec2) {
         Movable::new(500., f32::to_radians(360.)),
         Sprite::from(sprite),
         Transform::from_xyz(at.x, at.y, 0.),
+        Damagable::new(10),
     ));
 }
 
