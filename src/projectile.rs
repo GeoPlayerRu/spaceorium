@@ -45,7 +45,7 @@ pub fn observe_collision(
     let Ok((mut collided, faction)) = collision_query.get_mut(collision.with) else {
         return;
     };
-    if faction == &projectile.faction {
+    if projectile.faction.can_damage(faction) {
         return;
     }
 

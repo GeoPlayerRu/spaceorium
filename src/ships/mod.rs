@@ -5,10 +5,33 @@ use crate::projectile::spawn_projectile;
 pub mod enemy;
 pub mod player;
 
-#[derive(Component, PartialEq)]
+#[derive(Component)]
 pub enum Factions {
     PlayerFaction,
     EnemyFaction,
+    NeutralFaction,
+}
+
+impl Factions {
+    pub fn can_damage(&self, other: &Factions) -> bool {
+        match self {
+            Factions::PlayerFaction => match other {
+                Factions::PlayerFaction => false,
+                Factions::EnemyFaction => true,
+                Factions::NeutralFaction => false,
+            },
+            Factions::EnemyFaction => match other {
+                Factions::PlayerFaction => true,
+                Factions::EnemyFaction => false,
+                Factions::NeutralFaction => false,
+            },
+            Factions::NeutralFaction => match other {
+                Factions::EnemyFaction => false,
+                Factions::NeutralFaction => false,
+                Factions::PlayerFaction => false,
+            },
+        }
+    }
 }
 
 pub struct ShipsPlugin;
