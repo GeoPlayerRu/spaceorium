@@ -1,4 +1,4 @@
-use crate::damagable::Movable;
+use crate::movable::Movable;
 use bevy::prelude::*;
 
 #[derive(Component)]

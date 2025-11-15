@@ -1,10 +1,11 @@
 use bevy::prelude::*;
 
 use crate::collision::{Collided, Collider, CollisionPlugin};
-use crate::damagable::DamagablePlugin;
+use crate::movable::DamagablePlugin;
 
 mod collision;
-mod damagable;
+mod movable;
+mod ships;
 
 fn main() {
     App::new()
