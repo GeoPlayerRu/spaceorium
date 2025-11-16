@@ -1,8 +1,8 @@
 use crate::{
     collision::Collider,
     damagable::Damagable,
-    projectile::{ProjectileSprite, spawn_projectile},
-    ships::Factions,
+    projectile::ProjectileSprite,
+    ships::{Factions, gun::Gun},
     velocity::Velocity,
 };
 use bevy::prelude::*;
@@ -16,12 +16,6 @@ pub struct PlayerMovement {
     stop_epsilon: f32,
 }
 
-#[derive(Component)]
-pub struct PlayerGun {
-    shoot_timer: Timer,
-    damage: u32,
-}
-
 pub fn spawn_player(commands: &mut Commands, sprite: Handle<Image>, at: Vec2) {
     commands.spawn((
         PlayerMovement {
@@ -29,10 +23,7 @@ pub fn spawn_player(commands: &mut Commands, sprite: Handle<Image>, at: Vec2) {
             deceleration: 300.,
             stop_epsilon: 50.,
         },
-        PlayerGun {
-            shoot_timer: Timer::from_seconds(0.2, TimerMode::Once),
-            damage: 1,
-        },
+        Gun::new(1, f32::to_radians(15.), 0.2),
         Collider::new(8.),
         Sprite::from(sprite),
         Transform::from_xyz(at.x, at.y, 0.),
@@ -100,30 +91,9 @@ pub(super) fn player_movement_system(
 }
 
 pub fn player_shooting_system(
-    mut commands: Commands,
-    time: Res<Time>,
     keyboard_input: Res<ButtonInput<KeyCode>>,
-    projectile_sprite: Res<ProjectileSprite>,
-    query: Single<(&mut PlayerGun, &Transform)>,
+    query: Single<&mut Gun, With<PlayerMovement>>,
 ) {
-    let (mut gun, transform) = query.into_inner();
-    gun.shoot_timer.tick(time.delta());
-
-    if gun.shoot_timer.is_finished() == false || keyboard_input.pressed(KeyCode::Space) == false {
-        return;
-    }
-
-    let five_degrees = f32::to_radians(5.);
-    let mut bullet_transform = transform.clone();
-    bullet_transform.rotate_z(random_range(-five_degrees..five_degrees));
-
-    spawn_projectile(
-        &mut commands,
-        projectile_sprite,
-        bullet_transform,
-        gun.damage,
-        Factions::PlayerFaction,
-    );
-
-    gun.shoot_timer.reset();
+    let mut gun = query.into_inner();
+    gun.shoot = keyboard_input.pressed(KeyCode::Space);
 }

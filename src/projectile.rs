@@ -1,12 +1,6 @@
 use bevy::prelude::*;
 
-use crate::{
-    GameState,
-    collision::{Collided, Collider},
-    damagable::Damagable,
-    ships::Factions,
-    velocity::Velocity,
-};
+use crate::{GameState, collision::Collided, damagable::Damagable, ships::Factions};
 
 #[derive(Component)]
 pub struct Projectile {
@@ -16,7 +10,10 @@ pub struct Projectile {
 }
 
 #[derive(Resource)]
-pub struct ProjectileSprite(Handle<Image>);
+pub struct ProjectileSprite {
+    pub player_projectile: Handle<Image>,
+    pub enemy_projectile: Handle<Image>,
+}
 
 pub struct ProjectilePlugin;
 
@@ -32,16 +29,20 @@ impl Projectile {
 
 impl Plugin for ProjectilePlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(OnEnter(GameState::Game), projectile_startup)
+        app.add_systems(Startup, projectile_startup)
             .add_systems(
                 FixedPreUpdate,
                 projectile_despawn_countdown.run_if(in_state(GameState::Game)),
-            );
+            )
+            .add_observer(observe_collision);
     }
 }
 
 pub fn projectile_startup(mut commands: Commands, asset_server: Res<AssetServer>) {
-    commands.insert_resource(ProjectileSprite(asset_server.load("projectile.png")));
+    commands.insert_resource(ProjectileSprite {
+        player_projectile: asset_server.load("projectile.png"),
+        enemy_projectile: asset_server.load("enemy_projectile.png"),
+    });
 }
 
 pub fn projectile_despawn_countdown(
@@ -55,24 +56,6 @@ pub fn projectile_despawn_countdown(
             commands.get_entity(entity).unwrap().despawn();
         }
     }
-}
-
-pub fn spawn_projectile(
-    commands: &mut Commands,
-    sprite: Res<ProjectileSprite>,
-    transform: Transform,
-    damage: u32,
-    faction: Factions,
-) {
-    commands
-        .spawn((
-            Projectile::new(damage, faction),
-            Sprite::from(sprite.0.clone()),
-            Collider::new(8.),
-            transform,
-            Velocity::moving(1024.0, 0.0),
-        ))
-        .observe(observe_collision);
 }
 
 pub fn observe_collision(
