@@ -9,7 +9,6 @@ pub mod player;
 pub enum Factions {
     PlayerFaction,
     EnemyFaction,
-    NeutralFaction,
 }
 
 impl Factions {
@@ -18,17 +17,10 @@ impl Factions {
             Factions::PlayerFaction => match other {
                 Factions::PlayerFaction => false,
                 Factions::EnemyFaction => true,
-                Factions::NeutralFaction => false,
             },
             Factions::EnemyFaction => match other {
                 Factions::PlayerFaction => true,
                 Factions::EnemyFaction => false,
-                Factions::NeutralFaction => false,
-            },
-            Factions::NeutralFaction => match other {
-                Factions::EnemyFaction => false,
-                Factions::NeutralFaction => false,
-                Factions::PlayerFaction => false,
             },
         }
     }

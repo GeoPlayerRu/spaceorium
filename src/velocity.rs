@@ -24,19 +24,6 @@ pub struct Velocity {
 }
 
 impl Velocity {
-    pub fn new(
-        linear_speed: f32,
-        rotation_speed: f32,
-        max_linear_speed: f32,
-        max_rotation_speed: f32,
-    ) -> Velocity {
-        Velocity {
-            linear_speed,
-            rotation_speed,
-            max_linear_speed: max_linear_speed,
-            max_rotation_speed: max_rotation_speed,
-        }
-    }
     pub fn stopped(max_linear_speed: f32, max_rotation_speed: f32) -> Velocity {
         Velocity {
             linear_speed: 0.,
