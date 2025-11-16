@@ -1,6 +1,8 @@
 use bevy::prelude::*;
 use std::default::Default;
 
+use crate::{FIRST_CORNER_X, FIRST_CORNER_Y, SECOND_CORNER_X, SECOND_CORNER_Y};
+
 pub struct VelocityPlugin;
 
 impl Plugin for VelocityPlugin {
@@ -48,6 +50,14 @@ impl Velocity {
             max_rotation_speed: max_rotation_speed,
         }
     }
+    pub fn identity() -> Velocity {
+        Velocity {
+            linear_speed: 1.,
+            rotation_speed: 1.,
+            max_linear_speed: 1.0,
+            max_rotation_speed: 1.0,
+        }
+    }
 }
 
 impl Default for Velocity {
@@ -71,5 +81,17 @@ fn movement_system(time: Res<Time>, query: Query<(&Velocity, &mut Transform)>) {
         transform.translation += translation_delta;
 
         //TODO: Loop on bounds
+        if transform.translation.x < FIRST_CORNER_X {
+            transform.translation.x += SECOND_CORNER_X * 2.;
+        }
+        if transform.translation.y < FIRST_CORNER_Y {
+            transform.translation.y += SECOND_CORNER_Y * 2.;
+        }
+        if transform.translation.x > SECOND_CORNER_X {
+            transform.translation.x += FIRST_CORNER_X * 2.;
+        }
+        if transform.translation.y > SECOND_CORNER_Y {
+            transform.translation.y += FIRST_CORNER_X * 2.;
+        }
     }
 }

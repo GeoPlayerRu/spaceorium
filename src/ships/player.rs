@@ -6,6 +6,7 @@ use crate::{
     velocity::Velocity,
 };
 use bevy::prelude::*;
+use rand::random_range;
 
 #[derive(Component)]
 #[require(Velocity)]
@@ -112,10 +113,14 @@ pub fn player_shooting_system(
         return;
     }
 
+    let five_degrees = f32::to_radians(5.);
+    let mut bullet_transform = transform.clone();
+    bullet_transform.rotate_z(random_range(-five_degrees..five_degrees));
+
     spawn_projectile(
         &mut commands,
         projectile_sprite,
-        transform.clone(),
+        bullet_transform,
         gun.damage,
         Factions::PlayerFaction,
     );
