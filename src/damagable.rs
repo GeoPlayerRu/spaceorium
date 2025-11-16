@@ -1,11 +1,16 @@
 use bevy::prelude::*;
 use std::default::Default;
 
+use crate::GameState;
+
 pub struct DamagablePlugin;
 
 impl Plugin for DamagablePlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(FixedPostUpdate, broken_ships_cleanup);
+        app.add_systems(
+            FixedPostUpdate,
+            broken_ships_cleanup.run_if(in_state(GameState::Game)),
+        );
     }
 }
 

@@ -1,10 +1,15 @@
 use bevy::prelude::*;
 
+use crate::GameState;
+
 pub struct CollisionPlugin;
 
 impl Plugin for CollisionPlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(FixedUpdate, calculate_collisions);
+        app.add_systems(
+            FixedUpdate,
+            calculate_collisions.run_if(in_state(GameState::Game)),
+        );
     }
 }
 

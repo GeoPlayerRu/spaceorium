@@ -1,6 +1,7 @@
 use bevy::prelude::*;
 
 use crate::{
+    GameState,
     collision::{Collided, Collider},
     damagable::Damagable,
     ships::Factions,
@@ -31,8 +32,11 @@ impl Projectile {
 
 impl Plugin for ProjectilePlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(Startup, projectile_startup)
-            .add_systems(FixedPreUpdate, projectile_despawn_countdown);
+        app.add_systems(OnEnter(GameState::Game), projectile_startup)
+            .add_systems(
+                FixedPreUpdate,
+                projectile_despawn_countdown.run_if(in_state(GameState::Game)),
+            );
     }
 }
 

@@ -2,7 +2,7 @@ use bevy::prelude::*;
 use rand::{prelude::*, rng};
 
 use crate::{
-    FIRST_CORNER_X, FIRST_CORNER_Y, SECOND_CORNER_X, SECOND_CORNER_Y,
+    FIRST_CORNER_X, FIRST_CORNER_Y, GameState, SECOND_CORNER_X, SECOND_CORNER_Y,
     collision::{Collided, Collider},
     damagable::Damagable,
     projectile::Projectile,
@@ -15,8 +15,11 @@ pub struct AsteroidPlugin;
 
 impl Plugin for AsteroidPlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(Startup, setup_asteroids)
-            .add_systems(FixedUpdate, rotate_asteroid);
+        app.add_systems(OnEnter(GameState::Game), setup_asteroids)
+            .add_systems(
+                FixedUpdate,
+                rotate_asteroid.run_if(in_state(GameState::Game)),
+            );
     }
 }
 

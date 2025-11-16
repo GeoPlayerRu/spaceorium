@@ -1,14 +1,17 @@
 use bevy::prelude::*;
 use std::default::Default;
 
-use crate::{FIRST_CORNER_X, FIRST_CORNER_Y, SECOND_CORNER_X, SECOND_CORNER_Y};
+use crate::{FIRST_CORNER_X, FIRST_CORNER_Y, GameState, SECOND_CORNER_X, SECOND_CORNER_Y};
 
 pub struct VelocityPlugin;
 
 impl Plugin for VelocityPlugin {
     fn build(&self, app: &mut App) {
         app.insert_resource(Time::<Fixed>::from_hz(60.0))
-            .add_systems(FixedUpdate, movement_system);
+            .add_systems(
+                FixedUpdate,
+                movement_system.run_if(in_state(GameState::Game)),
+            );
     }
 }
 
