@@ -23,12 +23,12 @@ pub fn spawn_player(commands: &mut Commands, sprite: Handle<Image>, at: Vec2) {
             deceleration: 300.,
             stop_epsilon: 50.,
         },
-        Gun::new(1, f32::to_radians(15.), 0.2),
+        Gun::new(20, f32::to_radians(7.), 0.2),
         Collider::new(8.),
         Sprite::from(sprite),
         Transform::from_xyz(at.x, at.y, 0.),
         Factions::PlayerFaction,
-        Damagable::new(15),
+        Damagable::new(150),
     ));
 }
 

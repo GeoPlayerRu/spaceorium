@@ -51,7 +51,7 @@ pub fn setup_asteroids(mut commands: Commands, asset_server: Res<AssetServer>) {
                 Sprite::from(sprite),
                 Transform::from_translation(position),
                 Collider::new(8.),
-                Damagable::new(20),
+                Damagable::new(200),
             ))
             .observe(bump);
     }
