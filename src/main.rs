@@ -1,3 +1,4 @@
+use bevy::input_focus::InputFocus;
 use bevy::prelude::*;
 use bevy::window::WindowResolution;
 
@@ -6,6 +7,7 @@ use crate::collision::CollisionPlugin;
 use crate::damagable::DamagablePlugin;
 use crate::projectile::ProjectilePlugin;
 use crate::ships::ShipsPlugin;
+use crate::ui::UIPlugin;
 use crate::velocity::VelocityPlugin;
 
 mod asteroid;
@@ -13,6 +15,7 @@ mod collision;
 mod damagable;
 mod projectile;
 mod ships;
+mod ui;
 mod velocity;
 
 const FIRST_CORNER_X: f32 = -512.;
@@ -29,6 +32,8 @@ pub enum GameState {
 
 fn main() {
     App::new()
+        .insert_resource(ClearColor(Color::srgb(0.0, 0.0, 0.0)))
+        .init_resource::<InputFocus>()
         .add_plugins(
             DefaultPlugins
                 .set(WindowPlugin {
@@ -44,12 +49,18 @@ fn main() {
                 })
                 .set(ImagePlugin::default_nearest()),
         )
-        .insert_state(GameState::Game)
-        .add_plugins(VelocityPlugin)
-        .add_plugins(CollisionPlugin)
-        .add_plugins(ShipsPlugin)
-        .add_plugins(DamagablePlugin)
-        .add_plugins(ProjectilePlugin)
-        .add_plugins(AsteroidPlugin)
+        .insert_state(GameState::InMenu)
+        .add_plugins((
+            VelocityPlugin,
+            CollisionPlugin,
+            ShipsPlugin,
+            DamagablePlugin,
+            ProjectilePlugin,
+            AsteroidPlugin,
+            UIPlugin,
+        ))
+        .add_systems(Startup, |mut commands: Commands| {
+            commands.spawn(Camera2d);
+        })
         .run();
 }

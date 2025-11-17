@@ -49,8 +49,6 @@ fn startup(mut commands: Commands, asset_server: Res<AssetServer>) {
     let player_sprite: Handle<Image> = asset_server.load("player.png");
     let enemy_sprite: Handle<Image> = asset_server.load("enemy.png");
 
-    commands.spawn(Camera2d);
-
     player::spawn_player(&mut commands, player_sprite, Vec2::new(0., 0.));
     enemy::spawn_enemy(&mut commands, enemy_sprite.clone(), Vec2::new(100., 100.));
 }
