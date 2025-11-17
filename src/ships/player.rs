@@ -1,12 +1,10 @@
 use crate::{
     collision::Collider,
     damagable::Damagable,
-    projectile::ProjectileSprite,
-    ships::{Factions, gun::Gun},
+    ships::{Factions, enemy::Enemy, gun::Gun},
     velocity::Velocity,
 };
 use bevy::prelude::*;
-use rand::random_range;
 
 #[derive(Component)]
 #[require(Velocity)]
@@ -92,7 +90,7 @@ pub(super) fn player_movement_system(
 
 pub fn player_shooting_system(
     keyboard_input: Res<ButtonInput<KeyCode>>,
-    query: Single<&mut Gun, With<PlayerMovement>>,
+    query: Single<&mut Gun, (With<PlayerMovement>, Without<Enemy>)>,
 ) {
     let mut gun = query.into_inner();
     gun.shoot = keyboard_input.pressed(KeyCode::Space);
