@@ -16,9 +16,8 @@ pub fn setup_menu(mut commands: Commands) {
         TextLayout::new_with_justify(Justify::Center),
         Menu,
         Node {
-            position_type: PositionType::Absolute,
-            top: percent(25),
-            right: percent(33),
+            align_self: AlignSelf::Center,
+            justify_self: JustifySelf::Center,
             ..default()
         },
     ));
@@ -26,15 +25,15 @@ pub fn setup_menu(mut commands: Commands) {
     commands.spawn((
         Button,
         Node {
-            width: px(150),
-            height: px(65),
-            border: UiRect::all(px(5)),
+            align_self: AlignSelf::Center,
+            justify_self: JustifySelf::Center,
+            top: px(128),
             justify_content: JustifyContent::Center,
             align_items: AlignItems::Center,
             ..default()
         },
         Menu,
-        children![(Text::new("Igron"))],
+        children![(Text::new("Play"))],
     ));
 }
 
