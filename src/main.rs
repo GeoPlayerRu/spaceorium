@@ -6,6 +6,7 @@ use crate::asteroid::AsteroidPlugin;
 use crate::collision::CollisionPlugin;
 use crate::damagable::DamagablePlugin;
 use crate::projectile::ProjectilePlugin;
+use crate::score::ScorePlugin;
 use crate::ships::ShipsPlugin;
 use crate::ui::UIPlugin;
 use crate::velocity::VelocityPlugin;
@@ -14,6 +15,7 @@ mod asteroid;
 mod collision;
 mod damagable;
 mod projectile;
+mod score;
 mod ships;
 mod ui;
 mod velocity;
@@ -58,6 +60,7 @@ fn main() {
             ProjectilePlugin,
             AsteroidPlugin,
             UIPlugin,
+            ScorePlugin,
         ))
         .add_systems(Startup, |mut commands: Commands| {
             commands.spawn(Camera2d);

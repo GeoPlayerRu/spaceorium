@@ -21,7 +21,9 @@ pub struct Damagable {
 }
 
 #[derive(Event)]
-pub struct DamageableKilled(Option<Factions>);
+pub struct DamageableKilled {
+    pub killed_faction: Option<Factions>,
+}
 
 impl Default for Damagable {
     fn default() -> Self {
@@ -58,7 +60,9 @@ pub fn broken_ships_cleanup(
     for (entity, damagable, faction) in query {
         if damagable.hp == 0 {
             commands.get_entity(entity).unwrap().despawn();
-            commands.trigger(DamageableKilled(faction.cloned()));
+            commands.trigger(DamageableKilled {
+                killed_faction: faction.cloned(),
+            });
         }
     }
 }
