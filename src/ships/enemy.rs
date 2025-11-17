@@ -1,4 +1,4 @@
-use crate::velocity::Velocity;
+use crate::{GameObject, velocity::Velocity};
 use bevy::prelude::*;
 
 use crate::{
@@ -33,8 +33,9 @@ pub fn spawn_enemy(commands: &mut Commands, sprite: Handle<Image>, at: Vec2) {
         Velocity::moving(256., f32::to_radians(180.)),
         Sprite::from(sprite),
         Transform::from_xyz(at.x, at.y, 0.),
-        Damagable::new(100),
+        Damagable::new(20),
         Factions::EnemyFaction,
+        GameObject,
     ));
 }
 

@@ -2,6 +2,7 @@ use bevy::prelude::*;
 use rand::random_range;
 
 use crate::{
+    GameObject,
     collision::Collider,
     projectile::{Projectile, ProjectileSprite},
     ships::Factions,
@@ -45,6 +46,7 @@ pub fn gun_shooting_system(
 
         commands.spawn((
             Projectile::new(gun.damage, faction.clone()),
+            GameObject,
             bullet_transform,
             Velocity::moving(1024., 0.),
             Collider::new(8.),

@@ -1,5 +1,5 @@
 use crate::{
-    GameState,
+    GameObject, GameState,
     collision::Collider,
     damagable::{Damagable, DamageableKilled},
     ships::{Factions, enemy::Enemy, gun::Gun},
@@ -28,6 +28,7 @@ pub fn spawn_player(commands: &mut Commands, sprite: Handle<Image>, at: Vec2) {
         Transform::from_xyz(at.x, at.y, 0.),
         Factions::PlayerFaction,
         Damagable::new(150),
+        GameObject,
     ));
 }
 

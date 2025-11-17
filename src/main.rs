@@ -32,6 +32,9 @@ pub enum GameState {
     Gameover,
 }
 
+#[derive(Component)]
+pub struct GameObject;
+
 fn main() {
     App::new()
         .insert_resource(ClearColor(Color::srgb(0.0, 0.0, 0.0)))
@@ -65,5 +68,16 @@ fn main() {
         .add_systems(Startup, |mut commands: Commands| {
             commands.spawn(Camera2d);
         })
+        .add_systems(OnExit(GameState::Game), cleanup_gameobjects)
         .run();
+}
+
+pub fn cleanup_gameobjects(mut commands: Commands, query: Query<Entity, With<GameObject>>) {
+    for entity in query {
+        let Ok(mut interface) = commands.get_entity(entity) else {
+            continue;
+        };
+
+        interface.despawn();
+    }
 }

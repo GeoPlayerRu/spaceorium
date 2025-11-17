@@ -2,7 +2,7 @@ use bevy::prelude::*;
 use rand::{prelude::*, rng};
 
 use crate::{
-    FIRST_CORNER_X, FIRST_CORNER_Y, GameState, SECOND_CORNER_X, SECOND_CORNER_Y,
+    FIRST_CORNER_X, FIRST_CORNER_Y, GameObject, GameState, SECOND_CORNER_X, SECOND_CORNER_Y,
     collision::{Collided, Collider},
     damagable::Damagable,
     projectile::Projectile,
@@ -52,6 +52,7 @@ pub fn setup_asteroids(mut commands: Commands, asset_server: Res<AssetServer>) {
                 Transform::from_translation(position),
                 Collider::new(8.),
                 Damagable::new(200),
+                GameObject,
             ))
             .observe(bump);
     }

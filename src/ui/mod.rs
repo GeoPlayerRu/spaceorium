@@ -23,6 +23,12 @@ impl Plugin for UIPlugin {
                 (update_player_health_display, update_player_score_display)
                     .run_if(in_state(GameState::Game)),
             )
-            .add_systems(OnExit(GameState::Game), cleanup_player_interface);
+            .add_systems(OnExit(GameState::Game), cleanup_player_interface)
+            .add_systems(OnEnter(GameState::Gameover), setup_gameover)
+            .add_systems(
+                Update,
+                gameover_button_system.run_if(in_state(GameState::Gameover)),
+            )
+            .add_systems(OnExit(GameState::Gameover), cleanup_gameover);
     }
 }
