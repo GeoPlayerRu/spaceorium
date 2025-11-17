@@ -1,6 +1,6 @@
 use bevy::prelude::*;
 
-use crate::{damagable::DamageableKilled, ships::Factions};
+use crate::{GameState, damagable::DamageableKilled, ships::Factions};
 
 const ENEMY_REWARD: u64 = 10;
 
@@ -18,8 +18,13 @@ impl Plugin for ScorePlugin {
             score: 0,
             max_score: 0,
         })
+        .add_systems(OnEnter(GameState::Game), drop_score)
         .add_observer(on_something_died);
     }
+}
+
+pub fn drop_score(mut score: ResMut<Score>) {
+    score.score = 0;
 }
 
 pub fn on_something_died(killed: On<DamageableKilled>, mut score: ResMut<Score>) {
