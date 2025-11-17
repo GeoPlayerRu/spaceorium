@@ -24,14 +24,6 @@ pub struct Velocity {
 }
 
 impl Velocity {
-    pub fn stopped(max_linear_speed: f32, max_rotation_speed: f32) -> Velocity {
-        Velocity {
-            linear_speed: 0.,
-            rotation_speed: 0.,
-            max_linear_speed: max_linear_speed,
-            max_rotation_speed: max_rotation_speed,
-        }
-    }
     pub fn moving(max_linear_speed: f32, max_rotation_speed: f32) -> Velocity {
         Velocity {
             linear_speed: max_linear_speed,

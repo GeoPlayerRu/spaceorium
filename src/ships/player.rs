@@ -1,6 +1,7 @@
 use crate::{
+    GameState,
     collision::Collider,
-    damagable::Damagable,
+    damagable::{Damagable, DamageableKilled},
     ships::{Factions, enemy::Enemy, gun::Gun},
     velocity::Velocity,
 };
@@ -94,4 +95,15 @@ pub fn player_shooting_system(
 ) {
     let mut gun = query.into_inner();
     gun.shoot = keyboard_input.pressed(KeyCode::Space);
+}
+
+pub fn player_death_observer(killed: On<DamageableKilled>, mut commands: Commands) {
+    let Some(faction) = killed.killed_faction else {
+        return;
+    };
+
+    if faction == Factions::PlayerFaction {
+        commands.set_state(GameState::Gameover);
+        return;
+    }
 }

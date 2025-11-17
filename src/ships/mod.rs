@@ -41,7 +41,8 @@ impl Plugin for ShipsPlugin {
                     gun::gun_shooting_system.run_if(in_state(GameState::Game)),
                     enemy::enemy_ai_system.run_if(in_state(GameState::Game)),
                 ),
-            );
+            )
+            .add_observer(player::player_death_observer);
     }
 }
 

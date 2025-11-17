@@ -1,10 +1,10 @@
+use crate::velocity::Velocity;
 use bevy::prelude::*;
 
 use crate::{
     collision::Collider,
     damagable::Damagable,
     ships::{Factions, gun::Gun, player::PlayerMovement},
-    velocity::{self, Velocity},
 };
 
 #[derive(Component)]
