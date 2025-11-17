@@ -1,7 +1,7 @@
 use bevy::prelude::*;
 use std::default::Default;
 
-use crate::GameState;
+use crate::{GameState, ships::Factions};
 
 pub struct DamagablePlugin;
 
@@ -19,6 +19,9 @@ pub struct Damagable {
     hp: u32,
     max_hp: u32,
 }
+
+#[derive(Event)]
+pub struct DamageableKilled(Option<Factions>);
 
 impl Default for Damagable {
     fn default() -> Self {
@@ -38,12 +41,24 @@ impl Damagable {
         }
         self.hp -= amount;
     }
+
+    pub fn health(&self) -> u32 {
+        return self.hp;
+    }
+
+    pub fn max_health(&self) -> u32 {
+        return self.max_hp;
+    }
 }
 
-pub fn broken_ships_cleanup(mut commands: Commands, query: Query<(Entity, &Damagable)>) {
-    for (entity, damagable) in query {
+pub fn broken_ships_cleanup(
+    mut commands: Commands,
+    query: Query<(Entity, &Damagable, Option<&Factions>)>,
+) {
+    for (entity, damagable, faction) in query {
         if damagable.hp == 0 {
             commands.get_entity(entity).unwrap().despawn();
+            commands.trigger(DamageableKilled(faction.cloned()));
         }
     }
 }
